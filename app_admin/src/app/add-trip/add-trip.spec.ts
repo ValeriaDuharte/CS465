@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { AddTrip } from './add-trip';
 
+
 describe('AddTrip', () => {
   let component: AddTrip;
   let fixture: ComponentFixture<AddTrip>;
