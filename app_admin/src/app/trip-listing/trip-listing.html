@@ -1,5 +1,36 @@
 <div class="row mb-3">
-  <div class="col-12">
+
+  <div class="col-md-6">
+    <input
+      type="text"
+      class="form-control"
+      placeholder="Search trips..."
+      [(ngModel)]="searchText"
+      (input)="applyFilters()">
+  </div>
+
+  <div class="col-md-4">
+    <select
+      class="form-select"
+      [(ngModel)]="sortOption"
+      (change)="applyFilters()">
+
+      <option value="name">
+        Sort by Name
+      </option>
+
+      <option value="price">
+        Sort by Price
+      </option>
+
+      <option value="length">
+        Sort by Length
+      </option>
+
+    </select>
+  </div>
+
+  <div class="col-md-2">
     <button
       *ngIf="isLoggedIn()"
       class="btn btn-primary"
@@ -7,10 +38,23 @@
       Add Trip
     </button>
   </div>
+
 </div>
 
+
+<div class="alert alert-info" *ngIf="message">
+  {{ message }}
+</div>
+
+
 <div class="row">
-  <div *ngFor="let trip of trips" class="col-md-4 mb-4">
+
+  <div
+    *ngFor="let trip of filteredTrips"
+    class="col-md-4 mb-4">
+
     <app-trip-card [trip]="trip"></app-trip-card>
+
   </div>
+
 </div>
